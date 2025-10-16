@@ -76,4 +76,4 @@ for (const url of urls) {
 }
 
 logStream.on('finish', () => console.log(`📝 Log disimpan di: ${logPath}`));
-process.on('exit', () => logStream.end());
+// process.on('exit', () => logStream.end());
