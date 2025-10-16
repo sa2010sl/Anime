@@ -31,7 +31,7 @@ jobs:
           echo "🚀 Mulai proses unduhan..."
           for file in $(find . -name "*.json"); do
             echo "🔎 Memproses: $file"
-            node download.js "$file"
+            node img.mjs "$file"
           done
           echo "✅ Semua proses selesai!"
 
