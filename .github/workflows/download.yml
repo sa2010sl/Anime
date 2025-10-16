@@ -1,0 +1,44 @@
+name: Auto Download Images
+
+on:
+  push:
+    paths:
+      - '**.json'   # aktif kalau ada file JSON baru atau diubah
+  workflow_dispatch:   # bisa dijalankan manual dari tab Actions
+
+permissions:
+  contents: write      # izinkan push ke repo privat
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies (none needed)
+        run: echo "✅ Tidak ada dependensi tambahan."
+
+      - name: Jalankan downloader untuk semua JSON
+        run: |
+          echo "🚀 Mulai proses unduhan..."
+          for file in $(find . -name "*.json"); do
+            echo "🔎 Memproses: $file"
+            node download.js "$file"
+          done
+          echo "✅ Semua proses selesai!"
+
+      - name: Commit hasil unduhan ke repo
+        run: |
+          git config user.name "AutoDownloader"
+          git config user.email "actions@github.com"
+          git add .
+          git commit -m "🖼️ Auto download update ($(date '+%Y-%m-%d %H:%M:%S'))" || echo "Tidak ada perubahan"
+          git push
